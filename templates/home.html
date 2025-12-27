@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fake News Detector | Home</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body style="background-image: url('https://img.freepik.com/premium-photo/world-map-with-red-background-world-map_981305-5688.jpg?semt=ais_hybrid&w=740&q=80');">
+  <header>
+    <img src="https://www.freeiconspng.com/uploads/news-icon-18.png" class="logo">
+    <h1>Fake News Detector</h1>
+    <p class="tagline">Empowering truth through AI</p>
+  </header>
+
+  <div class="content">
+    <h2>Uncover the Truth Behind Every Headline</h2>
+    <p>Our intelligent system uses advanced BERT-based deep learning models to detect whether a news headline is <strong>Real or Fake</strong>. Get accurate and fast analysis — powered by AI.</p>
+    <a href="{{ url_for('predict_page') }}" class="btn">Start Detection</a>
+  </div>
+
+  <footer>© 2025 Fake News AI | All Rights Reserved</footer>
+</body>
+</html>

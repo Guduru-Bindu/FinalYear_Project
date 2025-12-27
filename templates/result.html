@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fake News Detector | Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    body {
+      background-image: url("https://t3.ftcdn.net/jpg/08/68/63/92/360_F_868639287_WIUnpwbmuE3L0wSsQrMEVSSt07sm9ViR.jpg");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    header {
+      text-align: center;
+      background: rgba(0,0,0,0.6);
+      padding: 25px 0;
+      font-size: 1.8em;
+      font-weight: bold;
+    }
+
+    .result-box {
+      background: rgba(0,0,0,0.65);
+      margin: 70px auto;
+      padding: 40px;
+      max-width: 700px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      margin-top: 25px;
+      font-size: 1.8em;
+    }
+
+    .fake {
+      color: #ff4d4d;
+      font-weight: bold;
+    }
+
+    .real {
+      color: #2ecc71;
+      font-weight: bold;
+    }
+
+    .prob-img {
+      display: block;
+      margin: 30px auto;
+      width: 60%;
+      max-width: 450px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(255,255,255,0.2);
+    }
+
+    .btn-home {
+      display: inline-block;
+      background-color: #3498db;
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1em;
+      text-decoration: none;
+      transition: 0.3s;
+      margin-top: 25px;
+    }
+
+    .btn-home:hover {
+      background-color: #2980b9;
+    }
+
+    .highlighted-text {
+      background: rgba(250, 250, 250, 0.5);
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 15px;
+      line-height: 1.6;
+      font-size: 1.1em;
+      text-align: left;
+    }
+
+    footer {
+      text-align: center;
+      background: rgba(0,0,0,0.7);
+      padding: 12px;
+      position: fixed;
+      width: 100%;
+      bottom: 0;
+      color: #ccc;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    🧠 Analysis Result
+  </header>
+
+  <div class="result-box">
+    <p><strong>Original Text:</strong> {{ text }}</p>
+    <p><strong>{{ translation_info }}</strong></p>
+    <p><strong>Translated Text:</strong></p>
+
+    <!-- 🔹 NLP Highlighted version -->
+    <div class="highlighted-text">
+      {{ highlighted_text|safe }}
+    </div>
+
+    <h2>Prediction: 
+      <span class="{{ 'fake' if prediction == 'Fake News' else 'real' }}">
+        {{ prediction }}
+      </span>
+    </h2>
+
+    <img src="{{ url_for('static', filename='prob_plot.png') }}" alt="Probability Graph" class="prob-img">
+
+    <a href="{{ url_for('home') }}" class="btn-home">🏠 Go Home</a>
+  </div>
+
+  <footer>© 2025 Fake News AI | Built with BERT & Flask</footer>
+</body>
+</html>
